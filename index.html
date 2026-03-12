@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPC-ZC23-02 — Conditions of Approval & Partition Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #b8962e;
+    --gold-light: #d4ae4a;
+    --red: #8b2020;
+    --green: #1a4a2e;
+    --green-light: #e8f2ec;
+    --red-light: #f5e8e8;
+    --rule: #c8b89a;
+    --muted: #6b6555;
+    --accent: #2c3e6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NEWSPAPER-STYLE MASTHEAD */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    );
+  }
+
+  .masthead-top {
+    border-bottom: 1px solid rgba(184,150,46,0.4);
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .masthead-title {
+    padding: 32px 40px 24px;
+  }
+
+  .masthead-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 6px;
+  }
+
+  .masthead h1 span {
+    color: var(--gold);
+  }
+
+  .masthead-sub {
+    font-size: 13px;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 0.08em;
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  .masthead-meta {
+    border-top: 1px solid rgba(184,150,46,0.3);
+    padding: 14px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: left;
+  }
+
+  .meta-item label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .meta-item span {
+    font-size: 12px;
+    color: rgba(245,240,232,0.85);
+    font-weight: 400;
+  }
+
+  /* VERDICT BANNER */
+  .verdict-banner {
+    background: var(--green);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .verdict-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .verdict-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .verdict-text p {
+    font-size: 13px;
+    opacity: 0.85;
+    font-style: italic;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* SUMMARY TABLE */
+  .summary-section {
+    margin-bottom: 50px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Source Serif 4', serif;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--rule);
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    border: 1px solid var(--rule);
+  }
+
+  .summary-table thead {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .summary-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .summary-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s;
+  }
+
+  .summary-table tbody tr:hover {
+    background: var(--cream);
+  }
+
+  .summary-table td {
+    padding: 13px 16px;
+    vertical-align: middle;
+  }
+
+  .summary-table td:first-child {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+    width: 120px;
+  }
+
+  .summary-table td:nth-child(2) {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'Source Serif 4', serif;
+    white-space: nowrap;
+  }
+
+  .badge-clear {
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid rgba(26,74,46,0.2);
+  }
+
+  .badge-caution {
+    background: #fef9ec;
+    color: #7a5a00;
+    border: 1px solid rgba(184,150,46,0.3);
+  }
+
+  /* CONDITIONS */
+  .conditions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 8px;
+  }
+
+  .condition-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .condition-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at top right, rgba(184,150,46,0.05), transparent 70%);
+    pointer-events: none;
+  }
+
+  .condition-header {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .condition-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+
+  .condition-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .condition-body {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .condition-body { grid-template-columns: 1fr; }
+    .masthead-meta { grid-template-columns: 1fr 1fr; }
+    .masthead-top { flex-direction: column; gap: 4px; }
+  }
+
+  .condition-text-block label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .condition-quote {
+    background: var(--cream);
+    border-left: 3px solid var(--rule);
+    padding: 12px 16px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .condition-quote strong {
+    font-style: normal;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .trigger-pill {
+    display: inline-block;
+    background: #eef0f7;
+    color: var(--accent);
+    border: 1px solid rgba(44,62,107,0.2);
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 2px;
+    margin-top: 8px;
+  }
+
+  .verdict-block {
+    background: var(--green-light);
+    border: 1px solid rgba(26,74,46,0.15);
+    padding: 14px 16px;
+  }
+
+  .verdict-block.caution {
+    background: #fef9ec;
+    border-color: rgba(184,150,46,0.25);
+  }
+
+  .verdict-block .verdict-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .verdict-block.caution .verdict-label {
+    color: #7a5a00;
+  }
+
+  .verdict-block p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .verdict-block .recommend {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(26,74,46,0.15);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .verdict-block.caution .recommend {
+    border-color: rgba(184,150,46,0.2);
+    color: #7a5a00;
+  }
+
+  /* HIGHLIGHT CARD */
+  .highlight-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 32px;
+    margin: 50px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-card::before {
+    content: '§6';
+    position: absolute;
+    right: -10px;
+    top: -20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(184,150,46,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .highlight-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .highlight-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.85);
+    max-width: 700px;
+  }
+
+  .highlight-card ul {
+    margin-top: 14px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .highlight-card ul li {
+    font-size: 13px;
+    color: rgba(245,240,232,0.75);
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .highlight-card ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .highlight-card ul li strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* CAVEAT SECTION */
+  .caveat-box {
+    border: 2px solid var(--red);
+    padding: 24px 28px;
+    margin: 50px 0;
+    position: relative;
+    background: var(--red-light);
+  }
+
+  .caveat-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .caveat-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .caveat-box p:last-child { margin-bottom: 0; }
+
+  .caveat-box ul {
+    margin: 10px 0 10px 20px;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  /* NEXT STEPS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 800px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .highlight-card ul { grid-template-columns: 1fr; }
+  }
+
+  .step-card {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 20px;
+  }
+
+  .step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .step-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .step-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  .doc-footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    border-top: 3px solid var(--gold);
+  }
+
+  .doc-footer strong {
+    color: var(--gold);
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 40px 0;
+  }
+
+  hr.rule.thick {
+    border-top: 2px solid var(--rule);
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-top">
+    <span>Clutch Industries / Herron Crossing LLC</span>
+    <span>PRIVILEGED — INTERNAL ANALYSIS DOCUMENT</span>
+    <span>Case No. CPC-ZC23-02</span>
+  </div>
+  <div class="masthead-title">
+    <div class="masthead-eyebrow">Conditions of Approval — Full Analysis</div>
+    <h1>Can We <span>Partition</span>?</h1>
+    <div class="masthead-sub">A condition-by-condition review of the Final Planning Commission Decision</div>
+  </div>
+  <div class="masthead-meta">
+    <div class="meta-item">
+      <label>Property</label>
+      <span>5465 Turner Rd SE, Salem OR 97317</span>
+    </div>
+    <div class="meta-item">
+      <label>Tax Lot</label>
+      <span>082W17 / 400 — 390.5 Acres</span>
+    </div>
+    <div class="meta-item">
+      <label>Decision Date</label>
+      <span>March 5, 2024 (Effective March 26, 2024)</span>
+    </div>
+    <div class="meta-item">
+      <label>Governing Document</label>
+      <span>CPC-ZC23-02 Final Land Use Decision</span>
+    </div>
+  </div>
+</div>
+
+<!-- VERDICT BANNER -->
+<div class="verdict-banner">
+  <div class="verdict-icon">✓</div>
+  <div class="verdict-text">
+    <h2>Partitioning Is Not Blocked By Any of the 8 Conditions</h2>
+    <p>No condition in the Final Decision requires utility installation, development permits, or ground disturbance as a prerequisite to partitioning. Condition 6 explicitly permits land divisions.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary-section">
+    <div class="section-label">Quick Reference</div>
+    <div class="section-title">Summary of All 8 Conditions</div>
+
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Condition</th>
+          <th>Subject</th>
+          <th>Trigger</th>
+          <th>Blocks Partition?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Condition 1</td>
+          <td>SHPO Archaeological Consultation</td>
+          <td>Prior to ground disturbing activity</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+        <tr>
+          <td>Condition 2</td>
+          <td>Flood Certification by PE</td>
+          <td>Prior to development permits</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+        <tr>
+          <td>Condition 3</td>
+          <td>Wetland Delineation / DSL Concurrence</td>
+          <td>Prior to development permits</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+        <tr>
+          <td>Condition 4</td>
+          <td>Riparian Area Establishment</td>
+          <td>Prior to development permits</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+        <tr>
+          <td>Condition 5</td>
+          <td>Public Access Easement / Trail</td>
+          <td>At time of future development</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+        <tr>
+          <td>Condition 6</td>
+          <td>Riparian Area Development Restrictions</td>
+          <td>Development activity in Riparian Area</td>
+          <td><span class="badge badge-clear">✓ No — Explicitly Permitted</span></td>
+        </tr>
+        <tr>
+          <td>Condition 7</td>
+          <td>Tree Removal Permit in Riparian Area</td>
+          <td>Tree / vegetation removal</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+        <tr>
+          <td>Condition 8</td>
+          <td>Trip Cap — 18,820 Daily / 1,890 PM Peak</td>
+          <td>Development generating vehicle trips</td>
+          <td><span class="badge badge-clear">✓ No</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule thick">
+
+  <!-- CONDITIONS DETAIL -->
+  <div class="section-label">Detailed Review</div>
+  <div class="section-title">Condition-by-Condition Analysis</div>
+
+  <div class="conditions-grid">
+
+    <!-- CONDITION 1 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 1</div>
+          <div class="condition-title">Archaeological / SHPO Consultation</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "Prior to <strong>ground disturbing activity</strong>, the applicant shall provide evidence of completed consultation with the Oregon SHPO and the Tribes and demonstrate compliance with SRC 230.105, Preservation of Archaeological Resources."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: Ground Disturbing Activity</div>
+        </div>
+        <div class="verdict-block caution">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Partitioning draws new lot lines on paper and does not disturb the ground. This condition is <strong>not triggered by a partition application</strong>. However, no physical work — grading, clearing, construction — can begin on any of the 15 parcels until SHPO consultation is complete.</p>
+          <div class="recommend">⚐ Recommendation: Complete SHPO consultation site-wide across all 390 acres now. One consultation clears all 15 future parcels simultaneously rather than requiring 15 separate clearances later.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONDITION 2 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 2</div>
+          <div class="condition-title">Flood Certification by Registered PE</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "Prior to issuance of any <strong>development permits</strong>, provide a certification by a registered professional civil engineer demonstrating through hydrologic and hydraulic analysis, that the proposed development shall not result in any increase in flood levels within the community during the occurrence of the base flood discharge or one-percent annual chance flood, pursuant to SRC Chapter 601."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: Development Permits</div>
+        </div>
+        <div class="verdict-block">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Partition plats are not development permits. This condition is triggered when building permits, grading permits, or site development permits are applied for. Partition approval does not require a PE flood certification.</p>
+          <div class="recommend">⚐ Recommendation: Commission a single site-wide flood analysis covering all 15 parcels and the Mill Creek FEMA AE floodway. This gives buyers certainty and avoids 15 separate engineering studies.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONDITION 3 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 3</div>
+          <div class="condition-title">Wetland Delineation / DSL Concurrence</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "A wetland delineation with Oregon Department of State Lands (DSL) concurrence shall be submitted to the City <strong>prior to issuance of any development permits</strong>."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: Development Permits</div>
+        </div>
+        <div class="verdict-block caution">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Not triggered by partition. However this is a critical strategic point: wetland boundaries directly affect the buildable area and therefore the value of each parcel. Wetlands mapped on this property may be more extensive than shown on the Salem-Keizer Local Wetland Inventory.</p>
+          <div class="recommend">⚐ Recommendation: Complete the wetland delineation BEFORE finalizing partition lot line locations. Wetland areas on a parcel significantly affect value. Do not draw lot lines that inadvertently place wetlands in unfavorable locations.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONDITION 4 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 4</div>
+          <div class="condition-title">Riparian Area Establishment</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "Prior to issuance of any <strong>development permits</strong>, the applicant shall establish and identify a Riparian Area of <strong>120-feet from the top of bank within the IG and IC zones</strong> and <strong>50-feet from the top of bank</strong> for the remainder of the property."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: Development Permits</div>
+        </div>
+        <div class="verdict-block caution">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Not triggered by partition. However the riparian setback lines are essential to understanding net buildable area on every parcel touching Mill Creek. The 120-foot setback in IC and IG zones is substantial — on the 18.42-acre IG zone, this setback could consume a significant portion of each parcel.</p>
+          <div class="recommend">⚐ Recommendation: Have a licensed surveyor establish the top-of-bank line and map the 50-foot and 120-foot setback envelopes across all zones before drawing partition lot lines. This is critical to maximizing the buildable value of each parcel.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONDITION 5 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 5</div>
+          <div class="condition-title">Public Access Easement / Shared Use Path</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "Pursuant to SRC 800.065(a)(4), <strong>at the time of future development</strong>, dedicate or create a public access easement, along the alignment of the planned shared use path shown in the Park System Master Plan. Any private construction of trails and paths shall be consistent with the Park System Master Plan."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: At Time of Future Development</div>
+        </div>
+        <div class="verdict-block">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Not triggered by partition. Triggered at time of development of each parcel. However the shared use path alignment from the Park System Master Plan will cross one or more of your 15 parcels, and the easement dedication will affect those parcels' net usable area.</p>
+          <div class="recommend">⚐ Recommendation: Review the Salem Park System Master Plan to identify exactly which of the 15 parcels the shared use path alignment crosses, and factor the easement corridor into those partition lot line configurations.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end conditions grid -->
+
+  <!-- CONDITION 6 HIGHLIGHT -->
+  <div class="highlight-card">
+    <h3>Condition 6 — The Most Important Condition for Partitioning</h3>
+    <p>Condition 6 restricts development activity within the Riparian Area established in Condition 4. However, it contains an explicit list of permitted exceptions. <strong>Land divisions and reconfigurations are expressly listed as a permitted activity</strong> — even within the most restricted riparian corridor. This is the strongest affirmative confirmation in the entire decision that partitioning is allowed.</p>
+    <ul>
+      <li>Restoration (SRC Chapter 808)</li>
+      <li><strong>Land divisions and reconfigurations ✓</strong></li>
+      <li>Pedestrian Pathways (SRC 111)</li>
+      <li>Existing utility repairs</li>
+      <li>Stormwater outfalls</li>
+      <li>IG-zone stormwater facilities</li>
+      <li>One driveway approach (Turner Rd, within 50ft of north line)</li>
+      <li><strong>One new bridge crossing Mill Creek</strong></li>
+      <li>Modification / replacement of existing bridge</li>
+    </ul>
+  </div>
+
+  <!-- CONDITIONS 7 & 8 -->
+  <div class="conditions-grid">
+
+    <!-- CONDITION 7 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 7</div>
+          <div class="condition-title">Tree Removal Permit in Riparian Area</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "Removal of trees and native vegetation is prohibited within the established Riparian Area along Mill Creek, established by Condition 4, without an <strong>approved Tree Removal Permit under SRC 808</strong>."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: Tree / Vegetation Removal in Riparian Area</div>
+        </div>
+        <div class="verdict-block">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Partitioning does not remove any trees or vegetation. This condition is entirely silent on partition plats. It activates only when physical removal of trees or native vegetation is proposed within the riparian setback area.</p>
+          <div class="recommend">⚐ Note for Future Buyers: Any parcel buyer whose land touches the riparian corridor must obtain a Tree Removal Permit under SRC 808 before any clearing, grading, or trail construction within the setback area. Disclose this in all sale documents.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONDITION 8 -->
+    <div class="condition-card">
+      <div class="condition-header">
+        <div>
+          <div class="condition-number">Condition 8</div>
+          <div class="condition-title">Site-Wide Trip Cap</div>
+        </div>
+        <span class="badge badge-clear" style="font-size:13px; padding: 6px 16px;">✓ Does Not Block Partition</span>
+      </div>
+      <div class="condition-body">
+        <div class="condition-text-block">
+          <label>Exact Language</label>
+          <div class="condition-quote">
+            "The transportation impacts from the <strong>390.5-acre site</strong> shall be limited to a maximum cumulative total of <strong>1,890 PM peak hour</strong> and/or <strong>18,820 daily trips</strong>."
+          </div>
+          <div class="trigger-pill">⚡ Trigger: Development Generating Vehicle Trips — Entire Site Collectively</div>
+        </div>
+        <div class="verdict-block caution">
+          <div class="verdict-label">Partition Verdict</div>
+          <p>Partitioning generates zero vehicle trips. However this is your most critical long-term management obligation. The cap applies to the <em>entire 390.5 acres collectively</em> regardless of how many parcels it is divided into. As parcels are sold, each buyer's development must be tracked against the shared cap.</p>
+          <div class="recommend">⚐ Critical Recommendation: Before recording partition plats, draft and record a Trip Allocation Agreement that assigns a proportional share of the 18,820 daily trip cap to each of the 15 parcels. Record it as a covenant running with the land on all parcels. This protects you from liability and gives buyers the certainty they need.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="rule thick" style="margin-top: 50px;">
+
+  <!-- CAVEAT -->
+  <div class="caveat-box">
+    <h3>⚠ Critical Caveat — SUB-UGA23-07</h3>
+    <p>This analysis covers only the 8 conditions in the <strong>CPC-ZC23-02 Final Land Use Decision</strong>. This is not the only document governing this property. The five-lot subdivision approval <strong>SUB-UGA23-07</strong> is referenced multiple times in the Final Decision as governing infrastructure requirements, including:</p>
+    <ul>
+      <li>Right-of-way dedication requirements</li>
+      <li>Street improvement requirements along Turner Road, Gath Road, and Deer Park Drive SE</li>
+      <li>Urban service / utility extension obligations</li>
+      <li>Cherriots (transit) coordination — Condition 15 of the subdivision specifically mentioned</li>
+      <li>Park dedication requirements</li>
+      <li>Potential anti-further-partition language</li>
+    </ul>
+    <p><strong>The subdivision conditions are not reproduced in these documents and have not been reviewed.</strong> Before filing any partition application, the complete SUB-UGA23-07 conditions of approval must be pulled from the City of Salem permit portal at <em>permits.cityofsalem.net</em> and reviewed by your land use counsel.</p>
+    <p style="margin-top:10px;"><strong>The current status of the five-lot final plat recording also matters.</strong> Partition applications can only be filed against legally recorded parcels. Confirm final plat recording at Marion County before proceeding.</p>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="section-label" style="margin-top: 50px;">Action Plan</div>
+  <div class="section-title">Recommended Next Steps</div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">01</div>
+      <h4>Confirm Final Plat Recording</h4>
+      <p>Verify that SUB-UGA23-07 has recorded at Marion County this month. Pull the recorded plat to confirm exact lot configurations across the four zones.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">02</div>
+      <h4>Pull SUB-UGA23-07 Conditions</h4>
+      <p>Retrieve the complete subdivision conditions from permits.cityofsalem.net and have Britany Randall at Brand Land Use review for any anti-partition or infrastructure-first language.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">03</div>
+      <h4>Get Current Title Reports</h4>
+      <p>Order title reports on all 5 lots immediately after final plat records. Identify all recorded easements, encumbrances, and restrictions before drawing partition lot lines.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">04</div>
+      <h4>Map Riparian & Wetland Areas</h4>
+      <p>Retain a surveyor and wetland biologist to map the top-of-bank, 50-foot and 120-foot setback envelopes, and wetland boundaries before finalizing partition lot line locations.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">05</div>
+      <h4>Initiate SHPO Consultation</h4>
+      <p>Begin site-wide archaeological consultation with Oregon SHPO and Tribes now. Complete it once for all 390 acres to clear Condition 1 across all 15 future parcels simultaneously.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">06</div>
+      <h4>Draft Trip Allocation Agreement</h4>
+      <p>Before recording partition plats, prepare a Trip Allocation Agreement assigning each parcel a proportional share of the 18,820 daily trip cap. Record as a covenant on all 15 parcels.</p>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<div class="doc-footer">
+  <strong>Clutch Industries / Herron Crossing LLC</strong> &nbsp;|&nbsp; 5465 Turner Road SE, Salem OR 97317 &nbsp;|&nbsp; Case No. CPC-ZC23-02 &nbsp;|&nbsp; Tax Lot 082W17/400 &nbsp;|&nbsp;
+  This document is for internal planning purposes only and does not constitute legal advice. Consult qualified land use counsel before proceeding.
+</div>
+
+</body>
+</html>
